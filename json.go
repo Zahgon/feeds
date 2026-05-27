@@ -1,8 +1,6 @@
 package feeds
 
 import (
-	"encoding/json"
-	"strings"
 	"time"
 )
 
@@ -29,40 +27,12 @@ type JSONAttachment struct {
 // MarshalJSON implements the json.Marshaler interface.
 // The Duration field is marshaled in seconds, all other fields are marshaled
 // based upon the definitions in struct tags.
-func (a *JSONAttachment) MarshalJSON() ([]byte, error) {
-	type EmbeddedJSONAttachment JSONAttachment
-	return json.Marshal(&struct {
-		Duration float64 `json:"duration_in_seconds,omitempty"`
-		*EmbeddedJSONAttachment
-	}{
-		EmbeddedJSONAttachment: (*EmbeddedJSONAttachment)(a),
-		Duration:               a.Duration.Seconds(),
-	})
-}
+func (a *JSONAttachment) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // UnmarshalJSON implements the json.Unmarshaler interface.
 // The Duration field is expected to be in seconds, all other field types
 // match the struct definition.
-func (a *JSONAttachment) UnmarshalJSON(data []byte) error {
-	type EmbeddedJSONAttachment JSONAttachment
-	var raw struct {
-		Duration float64 `json:"duration_in_seconds,omitempty"`
-		*EmbeddedJSONAttachment
-	}
-	raw.EmbeddedJSONAttachment = (*EmbeddedJSONAttachment)(a)
-
-	err := json.Unmarshal(data, &raw)
-	if err != nil {
-		return err
-	}
-
-	if raw.Duration > 0 {
-		nsec := int64(raw.Duration * float64(time.Second))
-		raw.EmbeddedJSONAttachment.Duration = time.Duration(nsec)
-	}
-
-	return nil
-}
+func (a *JSONAttachment) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 // JSONItem represents a single entry/post for the feed.
 type JSONItem struct {
@@ -116,75 +86,12 @@ type JSON struct {
 }
 
 // ToJSON encodes f into a JSON string. Returns an error if marshalling fails.
-func (f *JSON) ToJSON() (string, error) {
-	return f.JSONFeed().ToJSON()
-}
+func (f *JSON) ToJSON() (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // ToJSON encodes f into a JSON string. Returns an error if marshalling fails.
-func (f *JSONFeed) ToJSON() (string, error) {
-	data, err := json.MarshalIndent(f, "", "  ")
-	if err != nil {
-		return "", err
-	}
-
-	return string(data), nil
-}
+func (f *JSONFeed) ToJSON() (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // JSONFeed creates a new JSONFeed with a generic Feed struct's data.
-func (f *JSON) JSONFeed() *JSONFeed {
-	feed := &JSONFeed{
-		Version:     jsonFeedVersion,
-		Title:       f.Title,
-		Description: f.Description,
-	}
+func (f *JSON) JSONFeed() *JSONFeed { _ = "STUB: not implemented"; return nil }
 
-	if f.Link != nil {
-		feed.HomePageUrl = f.Link.Href
-	}
-	if f.Author != nil {
-		author := &JSONAuthor{
-			Name: f.Author.Name,
-		}
-		feed.Author = author
-		feed.Authors = []*JSONAuthor{author}
-	}
-	for _, e := range f.Items {
-		feed.Items = append(feed.Items, newJSONItem(e))
-	}
-	return feed
-}
-
-func newJSONItem(i *Item) *JSONItem {
-	item := &JSONItem{
-		Id:      i.Id,
-		Title:   i.Title,
-		Summary: i.Description,
-
-		ContentHTML: i.Content,
-	}
-
-	if i.Link != nil {
-		item.Url = i.Link.Href
-	}
-	if i.Source != nil {
-		item.ExternalUrl = i.Source.Href
-	}
-	if i.Author != nil {
-		author := &JSONAuthor{
-			Name: i.Author.Name,
-		}
-		item.Author = author
-		item.Authors = []*JSONAuthor{author}
-	}
-	if !i.Created.IsZero() {
-		item.PublishedDate = &i.Created
-	}
-	if !i.Updated.IsZero() {
-		item.ModifiedDate = &i.Updated
-	}
-	if i.Enclosure != nil && strings.HasPrefix(i.Enclosure.Type, "image/") {
-		item.Image = i.Enclosure.Url
-	}
-
-	return item
-}
+func newJSONItem(i *Item) *JSONItem { _ = "STUB: not implemented"; return nil }

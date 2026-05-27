@@ -6,8 +6,6 @@ package feeds
 
 import (
 	"encoding/xml"
-	"fmt"
-	"time"
 )
 
 // private wrapper around the RssFeed which gives us the <rss>..</rss> xml
@@ -99,85 +97,19 @@ type Rss struct {
 }
 
 // create a new RssItem with a generic Item struct's data
-func newRssItem(i *Item) *RssItem {
-	item := &RssItem{
-		Title:       i.Title,
-		Description: i.Description,
-		PubDate:     anyTimeFormat(time.RFC1123Z, i.Created, i.Updated),
-	}
-	if i.Id != "" {
-		item.Guid = &RssGuid{Id: i.Id, IsPermaLink: i.IsPermaLink}
-	}
-	if i.Link != nil {
-		item.Link = i.Link.Href
-	}
-	if len(i.Content) > 0 {
-		item.Content = &RssContent{Content: i.Content}
-	}
-	if i.Source != nil {
-		item.Source = i.Source.Href
-	}
+func newRssItem(i *Item) *RssItem { _ = "STUB: not implemented"; return nil }
 
-	// Define a closure
-	if i.Enclosure != nil && i.Enclosure.Type != "" && i.Enclosure.Length != "" {
-		item.Enclosure = &RssEnclosure{Url: i.Enclosure.Url, Type: i.Enclosure.Type, Length: i.Enclosure.Length}
-	}
-
-	if i.Author != nil {
-		item.Author = i.Author.Name
-	}
-	return item
-}
+// Define a closure
 
 // create a new RssFeed with a generic Feed struct's data
-func (r *Rss) RssFeed() *RssFeed {
-	pub := anyTimeFormat(time.RFC1123Z, r.Created, r.Updated)
-	build := anyTimeFormat(time.RFC1123Z, r.Updated)
-	author := ""
-	if r.Author != nil {
-		author = r.Author.Email
-		if len(r.Author.Name) > 0 {
-			author = fmt.Sprintf("%s (%s)", r.Author.Email, r.Author.Name)
-		}
-	}
-
-	var image *RssImage
-	if r.Image != nil {
-		image = &RssImage{Url: r.Image.Url, Title: r.Image.Title, Link: r.Image.Link, Width: r.Image.Width, Height: r.Image.Height}
-	}
-
-	var href string
-	if r.Link != nil {
-		href = r.Link.Href
-	}
-	channel := &RssFeed{
-		Title:          r.Title,
-		Link:           href,
-		Description:    r.Description,
-		ManagingEditor: author,
-		PubDate:        pub,
-		LastBuildDate:  build,
-		Copyright:      r.Copyright,
-		Image:          image,
-	}
-	for _, i := range r.Items {
-		channel.Items = append(channel.Items, newRssItem(i))
-	}
-	return channel
-}
+func (r *Rss) RssFeed() *RssFeed { _ = "STUB: not implemented"; return nil }
 
 // FeedXml returns an XML-Ready object for an Rss object
 func (r *Rss) FeedXml() interface{} {
+	_ = "STUB: not implemented"
 	// only generate version 2.0 feeds for now
-	return r.RssFeed().FeedXml()
-
+	return nil
 }
 
 // FeedXml returns an XML-ready object for an RssFeed object
-func (r *RssFeed) FeedXml() interface{} {
-	return &RssFeedXml{
-		Version:          "2.0",
-		Channel:          r,
-		ContentNamespace: "http://purl.org/rss/1.0/modules/content/",
-	}
-}
+func (r *RssFeed) FeedXml() interface{} { _ = "STUB: not implemented"; return nil }

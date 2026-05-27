@@ -1,10 +1,7 @@
 package feeds
 
 import (
-	"encoding/json"
-	"encoding/xml"
 	"io"
-	"sort"
 	"time"
 )
 
@@ -54,19 +51,10 @@ type Feed struct {
 }
 
 // add a new Item to a Feed
-func (f *Feed) Add(item *Item) {
-	f.Items = append(f.Items, item)
-}
+func (f *Feed) Add(item *Item) { _ = "STUB: not implemented"; return }
 
 // returns the first non-zero time formatted as a string or ""
-func anyTimeFormat(format string, times ...time.Time) string {
-	for _, t := range times {
-		if !t.IsZero() {
-			return t.Format(format)
-		}
-	}
-	return ""
-}
+func anyTimeFormat(format string, times ...time.Time) string { _ = "STUB: not implemented"; return "" }
 
 // interface used by ToXML to get a object suitable for exporting XML.
 type XmlFeed interface {
@@ -75,72 +63,36 @@ type XmlFeed interface {
 
 // turn a feed object (either a Feed, AtomFeed, or RssFeed) into xml
 // returns an error if xml marshaling fails
-func ToXML(feed XmlFeed) (string, error) {
-	x := feed.FeedXml()
-	data, err := xml.MarshalIndent(x, "", "  ")
-	if err != nil {
-		return "", err
-	}
-	// strip empty line from default xml header
-	s := xml.Header[:len(xml.Header)-1] + string(data)
-	return s, nil
-}
+func ToXML(feed XmlFeed) (string, error) { _ = "STUB: not implemented"; return "", nil }
+
+// strip empty line from default xml header
 
 // WriteXML writes a feed object (either a Feed, AtomFeed, or RssFeed) as XML into
 // the writer. Returns an error if XML marshaling fails.
 func WriteXML(feed XmlFeed, w io.Writer) error {
-	x := feed.FeedXml()
+	_ = "STUB: not implemented"
+
 	// write default xml header, without the newline
-	if _, err := w.Write([]byte(xml.Header[:len(xml.Header)-1])); err != nil {
-		return err
-	}
-	e := xml.NewEncoder(w)
-	e.Indent("", "  ")
-	return e.Encode(x)
+	return nil
 }
 
 // creates an Atom representation of this feed
-func (f *Feed) ToAtom() (string, error) {
-	a := &Atom{f}
-	return ToXML(a)
-}
+func (f *Feed) ToAtom() (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // WriteAtom writes an Atom representation of this feed to the writer.
-func (f *Feed) WriteAtom(w io.Writer) error {
-	return WriteXML(&Atom{f}, w)
-}
+func (f *Feed) WriteAtom(w io.Writer) error { _ = "STUB: not implemented"; return nil }
 
 // creates an Rss representation of this feed
-func (f *Feed) ToRss() (string, error) {
-	r := &Rss{f}
-	return ToXML(r)
-}
+func (f *Feed) ToRss() (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // WriteRss writes an RSS representation of this feed to the writer.
-func (f *Feed) WriteRss(w io.Writer) error {
-	return WriteXML(&Rss{f}, w)
-}
+func (f *Feed) WriteRss(w io.Writer) error { _ = "STUB: not implemented"; return nil }
 
 // ToJSON creates a JSON Feed representation of this feed
-func (f *Feed) ToJSON() (string, error) {
-	j := &JSON{f}
-	return j.ToJSON()
-}
+func (f *Feed) ToJSON() (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // WriteJSON writes an JSON representation of this feed to the writer.
-func (f *Feed) WriteJSON(w io.Writer) error {
-	j := &JSON{f}
-	feed := j.JSONFeed()
-
-	e := json.NewEncoder(w)
-	e.SetIndent("", "  ")
-	return e.Encode(feed)
-}
+func (f *Feed) WriteJSON(w io.Writer) error { _ = "STUB: not implemented"; return nil }
 
 // Sort sorts the Items in the feed with the given less function.
-func (f *Feed) Sort(less func(a, b *Item) bool) {
-	lessFunc := func(i, j int) bool {
-		return less(f.Items[i], f.Items[j])
-	}
-	sort.SliceStable(f.Items, lessFunc)
-}
+func (f *Feed) Sort(less func(a, b *Item) bool) { _ = "STUB: not implemented"; return }
